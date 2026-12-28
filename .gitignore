@@ -1,0 +1,11 @@
+# Optional local media — never commit third-party recordings.
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.flac
+*.aac
+*.mp4
+.env
+.env.*
+.DS_Store
