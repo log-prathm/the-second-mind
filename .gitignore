@@ -1,5 +1,8 @@
 # Optional local media — never commit third-party recordings.
 *.mp3
+!theme0.mp3
+!theme1.mp3
+!theme2.mp3
 *.wav
 *.m4a
 *.ogg

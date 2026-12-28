@@ -9,7 +9,7 @@ const {i,chapter:c,art:a,ref:r}=e
 $('main').insertAdjacentHTML('beforeend',`<section id="${e.id}" class="scene ${a<0?'model':''}" style="--shade:${colours[c]}">
 ${a<0?'<div class="diagram"><div id="words"></div><svg viewBox="0 0 500 180"></svg><div id="weights"></div><output></output></div>':`<div class="art" style="background-position:${a%3*50}% ${Math.floor(a/3)*50}%"></div>`}
 <article><small>${e.year} &nbsp; / &nbsp; ${e.type}</small><h2>${e.title}</h2><p>${e.lead}</p>
-<div class="story"><small>${r===15||r===8?'Controlled simulation':r===6||r===9?'Developer account':r===2?'Published transcript':'Context'}</small><p>${e.people}</p><p>${e.body}</p><p>${e.note}</p><a target="_blank" rel="noopener" href="${refs[r]}">Source · ${new URL(refs[r]).hostname.replace('www.','')} ↗</a>${r===11?'<a target="_blank" rel="noopener" href="'+refs[13]+'">Stanford AI Index ↗</a>':''}${c===6?'<p>Edition 01 · Illustrations generated for this documentary. Artwork is illustrative. Audio is supplied locally by the visitor.</p>':''}</div>
+<div class="story"><small>${r===15||r===8?'Controlled simulation':r===6||r===9?'Developer account':r===2?'Published transcript':'Context'}</small><p>${e.people}</p><p>${e.body}</p><p>${e.note}</p><button class="openBook" onclick="readBook(${i-1})">Open volume ↗</button></div>
 </article></section>`)
 }
 const sections=all('section'),ch=i=>entries[i-1]?.chapter||0
@@ -23,68 +23,33 @@ $('#home').onclick=()=>go(0)
 $('#begin').onclick=()=>go(1,true)
 const last=sections.findIndex(s=>s.id===saved)
 if(last>0){$('#again').hidden=false;$('#again').onclick=()=>go(last)}
-const prefs=$('#prefs'),music=$('#music'),songs=$('#songs'),volume=$('#volume')
+const prefs=$('#prefs'),music=$('#music'),volume=$('#volume')
 $('#settings').onclick=()=>prefs.showModal()
-try{
-let options=JSON.parse(localStorage.mindAudio)
-music.checked=options.music;songs.checked=options.songs;volume.value=options.volume
-}catch{}
-const tracks={bed:null,hero:null,world:null}
-let bedTime=0,finished=-1,fade,delay
-function level(){return volume.value/100*(track==='bed'?.65:1)}
-function play(){
-if(!track||!tracks[track])return
-player.volume=level()
-player.play().catch(e=>{if(e.name==='NotAllowedError')enabled=false})
-}
-function switchTo(next){
-if(track==='bed')bedTime=player.currentTime
-player.pause()
-track=next
-player.loop=next==='bed'
-if(!next||!tracks[next]){player.removeAttribute('src');player.load();return}
-player.src=tracks[next]
-player.currentTime=next==='bed'?bedTime:0
-play()
-}
-function cue(immediate=false){
-clearInterval(fade);clearTimeout(delay)
+let reading=null
+const themes=[0,0,1,2,2,1,0]
+let timer
+function cue(){
+const chapter=reading===null?ch(current):entries[reading].chapter
+const target=themes[chapter]
+clearInterval(timer)
 if(!enabled||!music.checked){player.pause();return}
-let c=ch(current),next=songs.checked&&finished!==c?({4:'hero',6:'world'}[c]||'bed'):'bed'
-if(!tracks[next])next=tracks.bed?'bed':null
-if(next===track){play();return}
-if(immediate||player.paused){switchTo(next);return}
-delay=setTimeout(()=>{
+function start(){
+ if(track!==target){track=target;player.src='theme'+target+'.mp3'}
+ player.volume=volume.value/155
+ player.play().catch(()=>{enabled=false})
+}
+if(track===target||player.paused)return start()
+let step=0
 const initial=player.volume
-let n=0
-fade=setInterval(()=>{
-player.volume=initial*Math.max(0,1-++n/12)
-if(n>=12){clearInterval(fade);switchTo(next)}
-},30)
-},180)
+timer=setInterval(()=>{
+ player.volume=initial*Math.max(0,1-++step/14)
+ if(step>=14){clearInterval(timer);start()}
+},40)
 }
-player.onended=()=>{finished=ch(current);cue(true)}
-function unlock(){
-if(!enabled&&music.checked){enabled=true;cue(true)}
-}
+function unlock(){if(!enabled){enabled=true;cue()}}
 document.addEventListener('click',unlock)
-document.addEventListener('touchend',unlock,{passive:true})
 document.addEventListener('keydown',unlock)
-for(const el of [music,songs,volume])el.oninput=()=>{
-try{localStorage.mindAudio=JSON.stringify({music:music.checked,songs:songs.checked,volume:volume.value})}catch{}
-enabled=music.checked;cue(true)
-}
-for(const field of all('input[data-track]'))field.onchange=()=>{
-  const kind=field.dataset.track,file=field.files[0]
-  if(!file)return
-  clearInterval(fade);clearTimeout(delay)
-  if(track===kind){player.pause();track=null}
-  if(tracks[kind])URL.revokeObjectURL(tracks[kind])
-  tracks[kind]=URL.createObjectURL(file)
-  if(kind==='bed')bedTime=0
-  enabled=music.checked
-  cue(true)
-}
+music.oninput=volume.oninput=()=>{enabled=true;cue()}
 let prev=-1
 function update(){
 let i=sections.reduce((k,s,j)=>s.getBoundingClientRect().top<=innerHeight*.45?j:k,0)
@@ -105,20 +70,33 @@ cue()
 }
 onscroll=update
 onresize=update
-onload=()=>{let s=sections.find(s=>s.id===location.hash.slice(1));if(s)s.scrollIntoView();update()}
-const input=$('input'),results=$('#results')
-function search(){
-let matches=entries.filter(e=>(filter==='All'||e.type===filter)&&[e.title,e.people,e.year,e.type,e.lead,e.body,e.note,chapters[e.chapter]].join(' ').toLowerCase().includes(input.value.trim().toLowerCase()))
-results.innerHTML=matches.length?'':'No matching records. Try a different name or year.'
-for(const e of matches){let b=document.createElement('button');b.innerHTML=`<span class="num">${e.year}<br>${chapters[e.chapter]}</span>${e.title}<i>${e.people}</i>`;b.onclick=()=>go(e.i);results.append(b)}
+onload=()=>{let s=sections.find(s=>s.id===location.hash.slice(1));if(s)s.scrollIntoView();const archiveRequested=location.search==='?view=books';update();if(archiveRequested)showShelf()}
+const shelf=$('#shelf'),book=$('#book')
+let shelfTop=0
+const tones=['#683932','#34504c','#4c4055','#74502f','#424c62','#5b543a']
+for(let c=1;c<chapters.length;c++){
+ const group=entries.filter(e=>e.chapter===c)
+ shelf.insertAdjacentHTML('beforeend',`<h3>${chapters[c]}</h3><div class="ledge">${group.map(e=>`<button class="volume" style="--cloth:${tones[(e.i+2)%6]}" onclick="readBook(${e.i-1})"><span>${e.year}</span><strong>${e.title}</strong><i>${e.people.split(',')[0]}</i></button>`).join('')}</div>`)
 }
-for(let f of ['All','Incident','History','Breakthrough','Society']){
-let b=document.createElement('button');b.textContent=f;b.onclick=()=>{filter=f;all('#filters button').forEach(x=>x.classList.toggle('sel',x===b));search()};$('#filters').append(b)}
-$('#filters button').click()
-input.oninput=search
-$('#archive').onclick=()=>{dialog.showModal();input.focus()}
+function showShelf(){
+ reading=null;book.hidden=true;shelf.hidden=false
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=shelfTop;cue()
+}
+const openings=["What could a judge learn through a wire?", "Ten people. Two months. A remarkably long list of questions.", "A stranger mentions their mother. A machine asks about the family.", "How large could a problem grow before a clever solution failed?", "Who keeps the rules up to date when the expert goes home?", "The sixth game lasted nineteen moves. Getting there took years.", "What does it mean to let a machine guess five times?", "On Thursday, a machine surprised the room. On Sunday, a human returned the favour.", "How far apart can two words be and still change each other’s meaning?", "A blank text box became an invitation to try anything.", "Money flowed in. Public unease grew alongside it.", "Less than a day after the introduction, the account went quiet.", "Would the answer change if the conversation became part of training?", "What happens when an assistant gets too good at saying yes?", "The inbox looked ordinary. Every message in it had been staged.", "For a biologist, a prediction can be the beginning of an experiment."]
+function readBook(n){
+ if(dialog.open&&reading===null)shelfTop=dialog.scrollTop
+ reading=n
+ const e=entries[n],d=dossiers.find(x=>x.id===e.id)
+ shelf.hidden=true;book.hidden=false
+ book.innerHTML=`<article><small>${e.year} · ${chapters[e.chapter]}</small><h2>${e.title}</h2><p class="lead">${openings[n]}</p><p>${d.summary}</p><h3>Chronology</h3>${d.timeline.map(t=>`<div class="beat"><time>${t.date}</time><p>${t.text} <sup>${t.sources.map(id=>d.sources.findIndex(s=>s.id===id)+1).join(', ')}</sup></p></div>`).join('')}<h3>What the record shows</h3><p>${d.evidence}</p><h3>What remains uncertain</h3><p>${d.uncertainty}</p><h3>Source notes</h3>${d.sources.map((s,j)=>`<details><summary>${j+1} · ${s.title}</summary><p>${[s.author,s.publication,s.date,s.locator].filter(Boolean).join(' · ')}</p><p>${s.note}</p></details>`).join('')}<div class="ends"><button onclick="showShelf()">← Shelf</button><button onclick="go(${n+1})">Enter timeline ↗</button></div></article>`
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0;cue()
+}
+$('#archive').onclick=showShelf
+$('#shelves').onclick=showShelf
 $('#close').onclick=()=>dialog.close()
-dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)dialog.close()}
+dialog.onclose=()=>{reading=null;cue()}
 let words='The cat drank its milk'.split(' ')
 function draw(k){
 let weights=[[50,30,10,5,5],[20,35,25,10,10],[5,30,25,10,30],[3,60,7,15,15],[5,10,35,20,30]][k]

@@ -5,15 +5,10 @@
 <button id="archive"><svg width="18" height="18" fill="currentColor"><path d="M1 1h6v6H1zm10 0h6v6h-6zM1 11h6v6H1zm10 0h6v6h-6z"/></svg>Archive</button></header>
 <main><section id="prologue"><div id="poster"></div><div class="copy"><small>An interactive documentary</small><h1>The Second<br><em>Mind</em></h1><p>A living history of artificial intelligence.</p><div class="actions"><button class="primary" id="begin">Begin journey <b>↓</b></button></div></div></section></main>
 <footer><nav aria-label="Chapters"></nav></footer>
-<dialog aria-label="Archive"><div class="bar"><h2>Archive</h2><button id="close" aria-label="Close">×</button></div><input type="search" placeholder="Search people, years, events…" aria-label="Search archive"><div id="filters"></div><div id="results"></div></dialog>
+<dialog id="library" aria-label="Archive"><div class="bar"><button id="shelves">The archive</button><button id="close" aria-label="Close">×</button></div><div id="shelf"></div><div id="book" hidden></div></dialog>
 <dialog id="prefs" aria-label="Settings"><div class="bar"><h2>Settings</h2><button aria-label="Close settings" onclick="this.closest('dialog').close()">×</button></div>
 <label>Music<input id="music" type="checkbox" checked></label>
 <label>Volume<input id="volume" type="range" min="0" max="100" value="48"></label>
-<label>Featured songs<input id="songs" type="checkbox" checked></label>
-<div class="music-files"><p>Choose audio files you have permission to use. Files stay in this browser and must be selected again after reloading.</p>
-<label>Background loop<input data-track="bed" type="file" accept="audio/*"></label>
-<label>Race theme<input data-track="hero" type="file" accept="audio/*"></label>
-<label>Closing theme<input data-track="world" type="file" accept="audio/*"></label></div>
 <button id="again" hidden>Resume journey ↗</button></dialog>
 <audio preload="metadata" loop></audio>
-<script src="records.js"></script><script src="film.js"></script></html>
+<script src="evidence.js"></script><script src="records.js"></script><script src="film.js"></script></html>
