@@ -1496,6 +1496,253 @@ const dossiers=[
     ]
   },
   {
+    "id": "the-anonymous-proof",
+    "title": "The anonymous proof",
+    "dates": "29–30 December 2026 · Developing story",
+    "summary": "Nearly sixty years after Robert Langlands proposed a far-reaching correspondence between arithmetic and representation theory, an anonymous account released a vast library of formal proofs. It claimed, among other things, Langlands reciprocity for GLₙ over number fields. The release was code, not a conventional research paper. The mathematical claims remain under assessment.",
+    "timeline": [
+      {
+        "date": "January 1967",
+        "text": "Robert Langlands sends André Weil a letter outlining the conjectures that became the foundation of the Langlands program.",
+        "sources": [
+          "letter"
+        ]
+      },
+      {
+        "date": "28 December 2026",
+        "text": "Independent checking begins on isolated infrastructure, according to the later account of the verification logs.",
+        "sources": [
+          "later"
+        ]
+      },
+      {
+        "date": "29 Dec · 00:00 UTC",
+        "text": "The initial Git commit is dated to midnight UTC. It contains Lean sources, a comparator challenge and an Apache 2.0 license. This is a commit timestamp, not a verified upload time.",
+        "sources": [
+          "initial"
+        ]
+      },
+      {
+        "date": "29 Dec · 06:34 UTC",
+        "text": "MIT researcher Andrew V. Sutherland’s publicly indexed update reports four passes, two checks running and two without a result because of checker capacity.",
+        "sources": [
+          "mit"
+        ]
+      },
+      {
+        "date": "29 Dec · 06:49 UTC",
+        "text": "The README commit is dated 06:49:26 UTC. The anonymous note lists the claimed results and points to Challenge.lean.",
+        "sources": [
+          "repo"
+        ]
+      },
+      {
+        "date": "29 Dec · 15:31 UTC",
+        "text": "A later source reports that the verifier’s update recorded five passes, with the Lean paranoid kernel check completed; the comparator was still running.",
+        "sources": [
+          "later"
+        ]
+      },
+      {
+        "date": "29 Dec · 11:21 PM (as displayed)",
+        "text": "An MTS (@MTSlive) post reports five of eight checks passed. The submitted screenshot does not establish its display timezone.",
+        "sources": [
+          "screenshot",
+          "later"
+        ]
+      },
+      {
+        "date": "30 December 2026",
+        "text": "The documentary records both verification snapshots. The later figure is corroborated by reporting, but the directly retrievable MIT snapshot remains the earlier one.",
+        "sources": [
+          "mit",
+          "later"
+        ]
+      }
+    ],
+    "evidence": "Sutherland’s indexed report records 129,496 Lean files and 18,164,373 lines, checked using Lean 4.34.1 and Mathlib. Claude Code assisted the verification process. The later report describes a 99.7 GB exported proof dependency dataset. The checks assess proof validity against the author’s formal challenge and include multiple independent proof-checking procedures. A passed procedure is not a count of solved conjectures.",
+    "uncertainty": "The author’s identity, AI involvement in producing the proofs, and the correspondence between the author-defined mathematical objects and the standard conjectures are unconfirmed. In particular, a formal theorem can be valid but prove a differently defined proposition. A separate specialist audit of the definitions is essential. The comparator was reportedly still running at the later update, and two con-ron procedures were capacity-limited, not rejected. This entry records a claimed breakthrough, not a declaration that the entire Langlands program is solved.",
+    "sources": [
+      {
+        "id": "letter",
+        "author": "Robert Langlands",
+        "title": "Letter to André Weil",
+        "publication": "Institute for Advanced Study archive",
+        "date": "January 1967",
+        "locator": "Original letter and historical editorial notes",
+        "url": "https://publications.ias.edu/letter-to-weil",
+        "note": "Primary historical source of the conjectures."
+      },
+      {
+        "id": "initial",
+        "author": "constantterm",
+        "title": "Initial commit: Lean sources, comparator challenge and license",
+        "publication": "GitHub",
+        "date": "29 Dec 2026 · 00:00 UTC",
+        "locator": "Commit 2e2c0bfdd88e",
+        "url": "https://github.com/constantterm/gln/commit/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+        "note": "Git metadata dates the initial source commit."
+      },
+      {
+        "id": "repo",
+        "author": "constantterm",
+        "title": "gln",
+        "publication": "GitHub",
+        "date": "29 Dec 2026",
+        "locator": "Pinned README revision 9924a353b78b",
+        "url": "https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451",
+        "note": "The anonymous author’s claimed results. Apache-2.0 repository."
+      },
+      {
+        "id": "challenge",
+        "author": "constantterm",
+        "title": "Challenge.lean",
+        "publication": "GitHub",
+        "date": "29 Dec 2026",
+        "locator": "Initial revision",
+        "url": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean",
+        "note": "The formal statements used by the verification challenge, not an independently established interpretation."
+      },
+      {
+        "id": "mit",
+        "author": "Andrew V. Sutherland",
+        "title": "Verification files for Lean proofs of Langlands reciprocity for GLn and related results",
+        "publication": "MIT Mathematics",
+        "date": "29 Dec 2026 · 06:34 UTC (direct indexed snapshot)",
+        "locator": "Verification status and logs",
+        "url": "https://math.mit.edu/~drew/gln/",
+        "note": "Primary verification record; directly retrievable snapshot has four passes. The status page can change."
+      },
+      {
+        "id": "later",
+        "author": "sysnote",
+        "title": "constantterm/gln: anonymous 18M-line Lean library claims Langlands reciprocity",
+        "publication": "sysnote",
+        "date": "29 Dec 2026",
+        "locator": "Report citing 15:31 UTC status update",
+        "url": "https://sysnote.net/news/constantterm-gln-anonymous-18m-line-lean-library-claims-langlands-reciprocity-fo",
+        "note": "Secondary source reporting five passed checks, one still running and two capacity-limited."
+      },
+      {
+        "id": "screenshot",
+        "author": "MTS (@MTSlive)",
+        "title": "Social post about the anonymous Lean release",
+        "publication": "User-provided screenshot of X post",
+        "date": "29 Dec 2026 · 11:21 PM displayed",
+        "locator": "Screenshot submitted 30 Dec 2026",
+        "url": "",
+        "note": "Contemporaneous social report of five checks passing; timezone unknown. Not independent proof validation."
+      }
+    ],
+    "figures": [
+      {
+        "title": "Verification status · developing",
+        "columns": [
+          "Reported snapshot (UTC)",
+          "Passed",
+          "Running",
+          "No verdict",
+          "Rejected"
+        ],
+        "rows": [
+          [
+            "29 Dec · 06:34 (MIT)",
+            "4",
+            "2",
+            "2",
+            "0"
+          ],
+          [
+            "29 Dec · 15:31 (later report)",
+            "5",
+            "1",
+            "2",
+            "0"
+          ]
+        ],
+        "note": "Both rows describe verification procedures on the proof library, not distinct conjectures. The later row is secondary reporting.",
+        "sources": [
+          "mit",
+          "later"
+        ]
+      },
+      {
+        "title": "Scale of the proof release",
+        "columns": [
+          "Measure",
+          "Reported value"
+        ],
+        "rows": [
+          [
+            "Lean source files",
+            "129,496"
+          ],
+          [
+            "Lean source lines",
+            "18,164,373"
+          ],
+          [
+            "Proof dependency export",
+            "99.7 GB"
+          ],
+          [
+            "Lean version",
+            "4.34.1"
+          ]
+        ],
+        "note": "Export size is not the source repository size. These quantities make no claim about mathematical validity.",
+        "sources": [
+          "mit",
+          "later"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "title": "Initial Lean release",
+        "kind": "Repository commit",
+        "locator": "2e2c0bfdd88e",
+        "description": "Pinned source tree and license; source library remains with its publisher.",
+        "source": "initial"
+      },
+      {
+        "title": "Anonymous note",
+        "kind": "Repository README",
+        "locator": "9924a353b78b",
+        "description": "The author’s own list of claimed results.",
+        "source": "repo"
+      },
+      {
+        "title": "Comparator challenge",
+        "kind": "Formal statements",
+        "locator": "Challenge.lean at initial commit",
+        "description": "The propositions that the checkers must validate.",
+        "source": "challenge"
+      },
+      {
+        "title": "Independent verification",
+        "kind": "Status page and logs",
+        "locator": "MIT verification tracker",
+        "description": "Live status and evidence files for checking the submitted proof library.",
+        "source": "mit"
+      },
+      {
+        "title": "15:31 UTC update",
+        "kind": "Secondary reporting",
+        "locator": "Comparison of verification procedures",
+        "description": "Reports the fifth passing procedure and remaining unresolved checks.",
+        "source": "later"
+      },
+      {
+        "title": "MTS social post",
+        "kind": "User-supplied screenshot",
+        "locator": "29 Dec, 11:21 PM as displayed",
+        "description": "Contemporaneous report that prompted this record; original screenshot not republished.",
+        "source": "screenshot"
+      }
+    ]
+  },
+  {
     "id": "a-world-shared",
     "title": "A world shared",
     "dates": "2020–2022 onward",
