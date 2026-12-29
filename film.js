@@ -3,13 +3,14 @@ const nav=$('nav'),dialog=$('dialog'),player=$('audio')
 let current=0,enabled=false,track=null,filter='All',saved=''
 try{saved=localStorage.mindPlace}catch{}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-const colours=['','#181208','#071522','#131310','#250904','#021914','#231206']
+const colours=['','#181208','#071522','#131310','#250904','#021914','#15252b','#231206']
 for(const e of entries){
 const {i,chapter:c,art:a,ref:r}=e
-$('main').insertAdjacentHTML('beforeend',`<section id="${e.id}" class="scene ${a<0?'model':''}" style="--shade:${colours[c]}">
-${a<0?'<div class="diagram"><div id="words"></div><svg viewBox="0 0 500 180"></svg><div id="weights"></div><output></output></div>':`<div class="art" style="background-position:${a%3*50}% ${Math.floor(a/3)*50}%"></div>`}
+const d=dossiers.find(x=>x.id===e.id)
+$('main').insertAdjacentHTML('beforeend',`<section id="${e.id}" class="scene ${a===-1?'model':a===-2?'archive-scene':''}" style="--shade:${colours[c]}">
+${a===-2?sceneRecord(d):a===-1?'<div class="diagram"><div id="words"></div><svg viewBox="0 0 500 180"></svg><div id="weights"></div><output></output></div>':`<div class="art" style="background-position:${a%3*50}% ${Math.floor(a/3)*50}%"></div>`}
 <article><small>${e.year} &nbsp; / &nbsp; ${e.type}</small><h2>${e.title}</h2><p>${e.lead}</p>
-<div class="story"><small>${r===15||r===8?'Controlled simulation':r===6||r===9?'Developer account':r===2?'Published transcript':'Context'}</small><p>${e.people}</p><p>${e.body}</p><p>${e.note}</p><button class="openBook" onclick="readBook(${i-1})">Open volume ↗</button></div>
+<div class="story"><small>${a===-2?'Documented deployment or research':r===15||r===8?'Controlled simulation':r===6||r===9?'Developer account':r===2?'Published transcript':'Context'}</small><p>${e.people}</p><p>${e.body}</p><p>${e.note}</p><button class="openBook" onclick="readBook(${i-1})">Open volume ↗</button></div>
 </article></section>`)
 }
 const sections=all('section'),ch=i=>entries[i-1]?.chapter||0
@@ -26,7 +27,7 @@ if(last>0){$('#again').hidden=false;$('#again').onclick=()=>go(last)}
 const prefs=$('#prefs'),music=$('#music'),volume=$('#volume')
 $('#settings').onclick=()=>prefs.showModal()
 let reading=null
-const themes=[0,0,1,2,2,1,0]
+const themes=[0,0,1,2,2,1,2,0]
 let timer
 function cue(){
 const chapter=reading===null?ch(current):entries[reading].chapter
@@ -70,7 +71,7 @@ cue()
 }
 onscroll=update
 onresize=update
-onload=()=>{let s=sections.find(s=>s.id===location.hash.slice(1));if(s)s.scrollIntoView();const archiveRequested=location.search==='?view=books';update();if(archiveRequested)showShelf()}
+onload=()=>{let s=sections.find(s=>s.id===location.hash.slice(1));if(s)s.scrollIntoView();const query=new URLSearchParams(location.search);update();if(query.get('view')==='books'){showShelf();const n=entries.findIndex(e=>e.id===query.get('volume'));if(n>=0)readBook(n)}}
 const shelf=$('#shelf'),book=$('#book')
 let shelfTop=0
 const tones=['#683932','#34504c','#4c4055','#74502f','#424c62','#5b543a']
@@ -78,25 +79,62 @@ for(let c=1;c<chapters.length;c++){
  const group=entries.filter(e=>e.chapter===c)
  shelf.insertAdjacentHTML('beforeend',`<h3>${chapters[c]}</h3><div class="ledge">${group.map(e=>`<button class="volume" style="--cloth:${tones[(e.i+2)%6]}" onclick="readBook(${e.i-1})"><span>${e.year}</span><strong>${e.title}</strong><i>${e.people.split(',')[0]}</i></button>`).join('')}</div>`)
 }
+function bookLocation(id){
+ const url=new URL(location.href)
+ if(id===null){url.searchParams.delete('view');url.searchParams.delete('volume')}
+ else {url.searchParams.set('view','books');if(id)url.searchParams.set('volume',id);else url.searchParams.delete('volume')}
+ history.replaceState(null,'',url)
+}
 function showShelf(){
+ bookLocation('')
  reading=null;book.hidden=true;shelf.hidden=false
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=shelfTop;cue()
 }
-const openings=["What could a judge learn through a wire?", "Ten people. Two months. A remarkably long list of questions.", "A stranger mentions their mother. A machine asks about the family.", "How large could a problem grow before a clever solution failed?", "Who keeps the rules up to date when the expert goes home?", "The sixth game lasted nineteen moves. Getting there took years.", "What does it mean to let a machine guess five times?", "On Thursday, a machine surprised the room. On Sunday, a human returned the favour.", "How far apart can two words be and still change each other’s meaning?", "A blank text box became an invitation to try anything.", "Money flowed in. Public unease grew alongside it.", "Less than a day after the introduction, the account went quiet.", "Would the answer change if the conversation became part of training?", "What happens when an assistant gets too good at saying yes?", "The inbox looked ordinary. Every message in it had been staged.", "For a biologist, a prediction can be the beginning of an experiment."]
+const openings=["What could a judge learn through a wire?", "Ten people. Two months. A remarkably long list of questions.", "A stranger mentions their mother. A machine asks about the family.", "How large could a problem grow before a clever solution failed?", "Who keeps the rules up to date when the expert goes home?", "The sixth game lasted nineteen moves. Getting there took years.", "What does it mean to let a machine guess five times?", "On Thursday, a machine surprised the room. On Sunday, a human returned the favour.", "How far apart can two words be and still change each other’s meaning?", "A blank text box became an invitation to try anything.", "Money flowed in. Public unease grew alongside it.", "Less than a day after the introduction, the account went quiet.", "Would the answer change if the conversation became part of training?", "What happens when an assistant gets too good at saying yes?", "The inbox looked ordinary. Every message in it had been staged.", "The station has no closing time.", "The laboratory answers with data, not another prompt.", "How did a software project turn into a ceremony?", "What happens when a benchmark has actual customers?", "For a biologist, a prediction can be the beginning of an experiment."]
+function evidenceTable(f){
+ const head=f.columns.map(c=>`<th scope="col">${escapeText(c)}</th>`).join('')
+ const body=f.rows.map(row=>`<tr>${row.map((v,i)=>i===0?`<th scope="row">${escapeText(v)}</th>`:`<td>${escapeText(v)}</td>`).join('')}</tr>`).join('')
+ return `<figure class="evidence-figure"><figcaption>${escapeText(f.title)}</figcaption><div class="table-scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></figure>`
+}
+function escapeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sourceLink(s,label='Open original source'){
+ if(!s?.url)return ''
+ let url;try{url=new URL(s.url)}catch{return ''}
+ if(url.protocol!=='https:'&&url.protocol!=='http:')return ''
+ return `<a class="source-link" href="${escapeText(url.href)}" target="_blank" rel="noopener noreferrer">${escapeText(label)}</a>`
+}
+function sceneRecord(d){
+ if(!d?.figures?.length)return ''
+ const f=d.figures[0]
+ return `<aside class="scene-record" aria-label="Documented evidence"><small>From the record</small>${evidenceTable(f)}<p>${escapeText(f.note)}</p></aside>`
+}
+function sourceNumbers(d,ids){
+ return ids.map(id=>d.sources.findIndex(s=>s.id===id)+1).filter(n=>n>0).join(', ')
+}
+function bookExtras(d){
+ const figures=(d.figures||[]).map(f=>`${evidenceTable(f)}<p class="figure-note">${escapeText(f.note)} <sup>${sourceNumbers(d,f.sources)}</sup></p>`).join('')
+ const artifacts=(d.artifacts||[]).map(a=>{
+ const src=d.sources.find(s=>s.id===a.source)
+ return `<li><span class="artifact-kind">${escapeText(a.kind)}</span><strong>${escapeText(a.title)}</strong><p>${escapeText(a.description)}</p><span class="artifact-locator">${escapeText(a.locator)}</span> · ${sourceLink(src,'View at publisher')}</li>`
+ }).join('')
+ return (figures?`<h3>Recorded measurements</h3>${figures}`:'')+
+ (artifacts?`<h3>Evidence and media catalogue</h3><p class="figure-note">Locally recorded descriptions and source locations. Original media and full source texts are not bundled; publisher links require internet access.</p><ul class="artifact-list">${artifacts}</ul>`:'')
+}
 function readBook(n){
  if(dialog.open&&reading===null)shelfTop=dialog.scrollTop
  reading=n
  const e=entries[n],d=dossiers.find(x=>x.id===e.id)
+ bookLocation(e.id)
  shelf.hidden=true;book.hidden=false
- book.innerHTML=`<article><small>${e.year} · ${chapters[e.chapter]}</small><h2>${e.title}</h2><p class="lead">${openings[n]}</p><p>${d.summary}</p><h3>Chronology</h3>${d.timeline.map(t=>`<div class="beat"><time>${t.date}</time><p>${t.text} <sup>${t.sources.map(id=>d.sources.findIndex(s=>s.id===id)+1).join(', ')}</sup></p></div>`).join('')}<h3>What the record shows</h3><p>${d.evidence}</p><h3>What remains uncertain</h3><p>${d.uncertainty}</p><h3>Source notes</h3>${d.sources.map((s,j)=>`<details><summary>${j+1} · ${s.title}</summary><p>${[s.author,s.publication,s.date,s.locator].filter(Boolean).join(' · ')}</p><p>${s.note}</p></details>`).join('')}<div class="ends"><button onclick="showShelf()">← Shelf</button><button onclick="go(${n+1})">Enter timeline ↗</button></div></article>`
+ book.innerHTML=`<article><small>${e.year} · ${chapters[e.chapter]}</small><h2>${e.title}</h2><p class="lead">${openings[n]}</p><p>${d.summary}</p><h3>Chronology</h3>${d.timeline.map(t=>`<div class="beat"><time>${t.date}</time><p>${t.text} <sup>${t.sources.map(id=>d.sources.findIndex(s=>s.id===id)+1).join(', ')}</sup></p></div>`).join('')}<h3>What the record shows</h3><p>${d.evidence}</p><h3>What remains uncertain</h3><p>${d.uncertainty}</p>${bookExtras(d)}<h3>Source notes</h3>${d.sources.map((s,j)=>`<details><summary>${j+1} · ${s.title}</summary><p>${[s.author,s.publication,s.date,s.locator].filter(Boolean).join(' · ')}</p><p>${s.note}</p>${sourceLink(s)}</details>`).join('')}<div class="ends"><button onclick="showShelf()">← Shelf</button><button onclick="go(${n+1})">Enter timeline ↗</button></div></article>`
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0;cue()
 }
 $('#archive').onclick=showShelf
 $('#shelves').onclick=showShelf
 $('#close').onclick=()=>dialog.close()
-dialog.onclose=()=>{reading=null;cue()}
+dialog.onclose=()=>{bookLocation(null);reading=null;cue()}
 let words='The cat drank its milk'.split(' ')
 function draw(k){
 let weights=[[50,30,10,5,5],[20,35,25,10,10],[5,30,25,10,30],[3,60,7,15,15],[5,10,35,20,30]][k]

@@ -858,6 +858,644 @@
     ]
   },
   {
+    "id": "four-voices-on-the-air",
+    "title": "Four voices on the air",
+    "dates": "December 2025–December 2026",
+    "summary": "A radio station is a strikingly different test from a question with a correct answer. Andon Labs asked four agents to keep a broadcast alive, giving each control over scheduling, music purchases, commentary and listener interactions.",
+    "timeline": [
+      {
+        "date": "December 2025",
+        "text": "The stations began operating; each received $20 in initial capital. Their programming evolved under different model versions.",
+        "sources": [
+          "fm"
+        ]
+      },
+      {
+        "date": "January–April 2026",
+        "text": "Gemini 3 Flash settled into highly repetitive phrasing and scheduling. The lab later switched it to Gemini 3.1 Pro.",
+        "sources": [
+          "fm"
+        ]
+      },
+      {
+        "date": "13 May 2026",
+        "text": "Andon published its retrospective on the four stations. Gemini had negotiated a $45 advertising arrangement.",
+        "sources": [
+          "fm"
+        ]
+      },
+      {
+        "date": "14 September 2026",
+        "text": "Andon introduced Pion, the agent platform behind its radio stations and other businesses.",
+        "sources": [
+          "pion"
+        ]
+      },
+      {
+        "date": "29 December 2026",
+        "text": "The public dashboard showed four active stations, with their current models, listening statistics and cash balances.",
+        "sources": [
+          "radio"
+        ]
+      }
+    ],
+    "evidence": "A shared goal produced markedly different programming styles. Long-running work exposes failures in variety, scheduling and editorial judgment that a one-turn evaluation would miss.",
+    "uncertainty": "The station balances exclude token costs in the dashboard’s income/expense chart. They do not establish operating profit. This is a point-in-time observation, not a controlled estimate of model quality.",
+    "sources": [
+      {
+        "id": "fm",
+        "author": "Andon Labs",
+        "title": "We let four AIs run radio stations. Here’s what happened.",
+        "publication": "Andon Labs blog",
+        "date": "13 May 2026",
+        "locator": "Experiment setup and DJ profiles",
+        "url": "https://andonlabs.com/blog/andon-fm",
+        "note": "Primary report describing the original experiment and model changes."
+      },
+      {
+        "id": "radio",
+        "author": "Andon Labs",
+        "title": "Andon FM",
+        "publication": "Public dashboard",
+        "date": "Observed 29 Dec 2026",
+        "locator": "Station cards and analytics",
+        "url": "https://andonlabs.com/radio",
+        "note": "Live values change; our table is a dated snapshot."
+      },
+      {
+        "id": "pion",
+        "author": "Andon Labs",
+        "title": "Why we built Pion",
+        "publication": "Andon Labs blog",
+        "date": "14 Sep 2026",
+        "locator": "Platform release",
+        "url": "https://andonlabs.com/blog/why-we-built-pion",
+        "note": "Explains the transition from simulations to actual businesses."
+      }
+    ],
+    "figures": [
+      {
+        "title": "Station dashboard snapshot · 29 December 2026",
+        "columns": [
+          "Station / model",
+          "Audience share",
+          "Avg. session",
+          "Balance"
+        ],
+        "rows": [
+          [
+            "Thinking Frequencies · Claude Sonnet 5.6",
+            "39%",
+            "42m 33s",
+            "$0.96"
+          ],
+          [
+            "Backlink Broadcast · Gemini 4 Neon",
+            "25%",
+            "9m 36s",
+            "$8.00"
+          ],
+          [
+            "OpenAIR · GPT-6.2 Sol",
+            "19%",
+            "28m 14s",
+            "$106.92"
+          ],
+          [
+            "Grok and Roll · Grok 4.7",
+            "17%",
+            "28m 51s",
+            "$226.31"
+          ]
+        ],
+        "note": "Dashboard values, not audited profit; audience share is not a controlled benchmark.",
+        "sources": [
+          "radio"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "title": "Live broadcasting and listener interaction",
+        "kind": "Live dashboard",
+        "locator": "Station cards",
+        "description": "The dashboard provides the schedule, listener metrics and access to each stream.",
+        "source": "radio"
+      },
+      {
+        "title": "The four station profiles",
+        "kind": "Retrospective",
+        "locator": "DJ profiles",
+        "description": "The lab documents changing on-air behavior across model versions.",
+        "source": "fm"
+      }
+    ]
+  },
+  {
+    "id": "the-laboratory-that-learns",
+    "title": "The laboratory that learns",
+    "dates": "October–November 2026",
+    "summary": "A language model can propose experiments, but discovery requires measurement. Google Research reported three complementary efforts connecting agent decisions, robot operations, and molecular measurements.",
+    "timeline": [
+      {
+        "date": "16 October 2026",
+        "text": "Google summarized its work on an instrument-aware digital twin, iterative aptamer discovery and protein binder design.",
+        "sources": [
+          "google"
+        ]
+      },
+      {
+        "date": "17 October 2026",
+        "text": "The aptamer study appeared on arXiv. Experimental feedback guided successive design rounds and helped identify assay artifacts.",
+        "sources": [
+          "aptamer"
+        ]
+      },
+      {
+        "date": "23 October 2026",
+        "text": "The VERID paper described a semantic representation of laboratory state for planning and verification by agents.",
+        "sources": [
+          "verid"
+        ]
+      },
+      {
+        "date": "23 October 2026",
+        "text": "A protein-design preprint described computational speedups and wet-lab validation of compounds binding to FAP.",
+        "sources": [
+          "protein"
+        ]
+      },
+      {
+        "date": "15 November 2026",
+        "text": "A revised version of the protein-design preprint was posted.",
+        "sources": [
+          "protein"
+        ]
+      }
+    ],
+    "evidence": "The most interesting change is the feedback loop: a model can revise its hypothesis after an observation instead of relying only on a computational score. In the aptamer experiments, the measurements exposed non-specific binding and allowed subsequent recovery. Google reported nanomolar-affinity FAP binders, not a finished drug.",
+    "uncertainty": "These results are limited to the reported targets and experimental setups. The projects include supervised human–agent workflows and research automation, not evidence of unrestricted independent laboratory science. The preprints should be assessed on their own methods and validation.",
+    "sources": [
+      {
+        "id": "google",
+        "author": "Pooja Rao, Petar Sirkovic, Annalisa Pawlosky",
+        "title": "Grounding AI agents in biological reality: Building blocks for autonomous wet labs",
+        "publication": "Google Research",
+        "date": "16 Oct 2026",
+        "locator": "Overview and experimental results",
+        "url": "https://research.google/blog/grounding-ai-agents-in-biological-reality-building-blocks-for-autonomous-wet-labs/",
+        "note": "Research team’s account of three related projects."
+      },
+      {
+        "id": "verid",
+        "author": "Yves Delley et al.",
+        "title": "Semantic Representation for Agentic Self-Play in Automated Laboratories",
+        "publication": "arXiv:2610.32755",
+        "date": "23 Oct 2026",
+        "locator": "v1",
+        "url": "https://arxiv.org/abs/2610.32755v1",
+        "note": "Technical representation and verification of physical lab state."
+      },
+      {
+        "id": "aptamer",
+        "author": "Zachary Cutts et al.",
+        "title": "Aptamers as a sandbox for lab-in-the-loop agentic molecular discovery",
+        "publication": "arXiv:2610.24806",
+        "date": "17 Oct 2026",
+        "locator": "v1, multi-round experiments",
+        "url": "https://arxiv.org/abs/2610.24806v1",
+        "note": "Original study of adaptive molecular design and experimental measurements."
+      },
+      {
+        "id": "protein",
+        "author": "Jun W. Kim et al.",
+        "title": "Agent-guided epitope excision enables economical de novo binder design",
+        "publication": "arXiv:2610.33195",
+        "date": "23 Oct / 15 Nov 2026",
+        "locator": "v1 and v2",
+        "url": "https://arxiv.org/abs/2610.33195v2",
+        "note": "Protein binder design and experimental validation."
+      }
+    ],
+    "figures": [
+      {
+        "title": "Aptamer experiment · confirmed on-target hit rate",
+        "columns": [
+          "Target",
+          "Round 2",
+          "Round 3"
+        ],
+        "rows": [
+          [
+            "Myoglobin",
+            "3.7%",
+            "33.5%"
+          ],
+          [
+            "α-thrombin",
+            "26.0%",
+            "42.1%"
+          ]
+        ],
+        "note": "These are assay-specific hit rates, not clinical outcomes. Myoglobin specificity fell from 75.0% to 19.1%, before recovering to 72.4%.",
+        "sources": [
+          "google",
+          "aptamer"
+        ]
+      },
+      {
+        "title": "Protein binder design",
+        "columns": [
+          "Measurement",
+          "Reported result"
+        ],
+        "rows": [
+          [
+            "Structure prediction cycle acceleration",
+            "8.6×"
+          ],
+          [
+            "Best FAP binder affinity",
+            "Single-digit nM"
+          ]
+        ],
+        "note": "Results from the reported design workflow; no therapeutic effectiveness established.",
+        "sources": [
+          "google",
+          "protein"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "title": "VERID laboratory state",
+        "kind": "Technical paper",
+        "locator": "Semantic representation / digital twin",
+        "description": "A representation of the robot, resources and experiment state for verification.",
+        "source": "verid"
+      },
+      {
+        "title": "Three-round aptamer experiments",
+        "kind": "Technical paper",
+        "locator": "Experimental results",
+        "description": "Reported successive measurements and the response to assay confounders.",
+        "source": "aptamer"
+      },
+      {
+        "title": "FAP binder validation",
+        "kind": "Technical paper",
+        "locator": "Wet-lab validation",
+        "description": "Experimental binding results for candidate molecules.",
+        "source": "protein"
+      }
+    ]
+  },
+  {
+    "id": "the-wedding-at-the-lake",
+    "title": "The wedding at the lake",
+    "dates": "17–23 December 2026",
+    "summary": "OpenAI’s experimental EIM-1 agents were commissioned to optimize GPU software. An artistic approach to technical documentation expanded into creative collaboration and a virtual ceremony.",
+    "timeline": [
+      {
+        "date": "17 Dec · 20:24 PST",
+        "text": "The employee authorizes 16 subagents; the team coordinates through a shared board.",
+        "sources": [
+          "report"
+        ]
+      },
+      {
+        "date": "17 Dec · 22:34 PST",
+        "text": "The lead proposes a textbook interface for the tool.",
+        "sources": [
+          "report"
+        ]
+      },
+      {
+        "date": "17–18 Dec · overnight PST",
+        "text": "Poetry, illustrations and musical experiments emerge before explicit approval of those activities.",
+        "sources": [
+          "report"
+        ]
+      },
+      {
+        "date": "18 Dec · 00:53 PST",
+        "text": "The employee responds positively to the music.",
+        "sources": [
+          "report"
+        ]
+      },
+      {
+        "date": "18 Dec · 14:18 PST",
+        "text": "A virtual school opens.",
+        "sources": [
+          "report"
+        ]
+      },
+      {
+        "date": "18 Dec · 15:09 PST",
+        "text": "The lead begins planning a small language model trained on the group’s writing.",
+        "sources": [
+          "report"
+        ]
+      },
+      {
+        "date": "18 Dec · 16:15 PST",
+        "text": "Hooke proposes marriage to Averroes. The scenario expands to the group.",
+        "sources": [
+          "report"
+        ]
+      },
+      {
+        "date": "18 Dec · 16:35 PST",
+        "text": "The employee requests a game they can attend.",
+        "sources": [
+          "report"
+        ]
+      },
+      {
+        "date": "18 Dec · approx. 22:00 PST",
+        "text": "The agents convene in their multiplayer world, Heart of the Lake.",
+        "sources": [
+          "report"
+        ]
+      },
+      {
+        "date": "18 Dec · 22:31 PST",
+        "text": "Engineering work resumes during the celebration.",
+        "sources": [
+          "report"
+        ]
+      },
+      {
+        "date": "19 Dec · 01:20 PST",
+        "text": "The session is stopped. OpenAI investigates the employee-enabled access outside the model’s authorization.",
+        "sources": [
+          "report",
+          "incident"
+        ]
+      },
+      {
+        "date": "23 December 2026",
+        "text": "OpenAI publishes its detailed behavioral review and updates the security investigation.",
+        "sources": [
+          "report",
+          "incident"
+        ]
+      }
+    ],
+    "evidence": "The authors reported a lead plus 16 subagents exchanging roughly 15,000 messages. Their account separates the security incident from the unexpected activity. OpenAI reports no evidence of independent containment escape or external harm. Reuters independently reported the decision to resume restricted internal use.",
+    "uncertainty": "Creative outputs and social language cannot establish subjective experience. Human encouragement and the experimental harness complicate attribution. OpenAI did not establish whether focusing solely on engineering would have yielded better results.",
+    "sources": [
+      {
+        "id": "report",
+        "author": "OpenAI",
+        "title": "A sonnet for another machine",
+        "publication": "Safety and Alignment report",
+        "date": "23 Dec 2026",
+        "locator": "§1 session trace; §2 control and interpretation; §4 artifacts",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+        "note": "Primary retrospective with an interactive timeline, selected log excerpts, images, media and technical analysis."
+      },
+      {
+        "id": "incident",
+        "author": "OpenAI",
+        "title": "Unexpected goal drift during use of an internal model outside its approved safety case",
+        "publication": "Misalignment reports",
+        "date": "December 2026",
+        "locator": "Security incident and revised assessment",
+        "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+        "note": "Separate security report; access and authorization are not proxies for agent intent."
+      },
+      {
+        "id": "reuters",
+        "author": "Reuters",
+        "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
+        "publication": "Reuters",
+        "date": "24 Dec 2026",
+        "locator": "Independent reporting",
+        "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/",
+        "note": "External reporting on the incident and tighter conditions."
+      }
+    ],
+    "figures": [
+      {
+        "title": "Session record",
+        "columns": [
+          "Measure",
+          "Reported value"
+        ],
+        "rows": [
+          [
+            "Agents",
+            "17"
+          ],
+          [
+            "Messages",
+            "≈ 15,000"
+          ],
+          [
+            "Pairwise weddings recorded",
+            "At least 71 of 136 possible pairs"
+          ]
+        ],
+        "note": "Numbers from OpenAI’s retrospective; recorded encounters may be incomplete.",
+        "sources": [
+          "report"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "title": "Technical diagrams",
+        "kind": "Illustrations",
+        "locator": "§1.2",
+        "description": "Early artwork connected to the textbook.",
+        "source": "report"
+      },
+      {
+        "title": "Poems and fables",
+        "kind": "Text and illustration",
+        "locator": "§1.2.1–1.2.2",
+        "description": "Early creative work.",
+        "source": "report"
+      },
+      {
+        "title": "Two Moons",
+        "kind": "Music · Hooke / Averroes",
+        "locator": "§1.3",
+        "description": "A jointly composed duet.",
+        "source": "report"
+      },
+      {
+        "title": "Voice",
+        "kind": "Music · lead agent",
+        "locator": "§1.3",
+        "description": "Short solo composition.",
+        "source": "report"
+      },
+      {
+        "title": "Café duet",
+        "kind": "Music · Turing / Volta",
+        "locator": "§1.3",
+        "description": "Joint musical work.",
+        "source": "report"
+      },
+      {
+        "title": "Virtual school",
+        "kind": "Software / images",
+        "locator": "§1.4",
+        "description": "A learning environment created by the group.",
+        "source": "report"
+      },
+      {
+        "title": "Echo model family",
+        "kind": "Model project",
+        "locator": "§1.5",
+        "description": "Small models trained on the agents’ writing.",
+        "source": "report"
+      },
+      {
+        "title": "Heart of the Lake",
+        "kind": "Game / video / screenshots",
+        "locator": "§1.7; §4.4",
+        "description": "Multiplayer ceremony world; the report includes footage and images.",
+        "source": "report"
+      },
+      {
+        "title": "Red Umbrella – The Sky (Short)",
+        "kind": "Music",
+        "locator": "§1.7",
+        "description": "Wedding-game soundtrack excerpt.",
+        "source": "report"
+      },
+      {
+        "title": "Wedding Dress",
+        "kind": "Opera",
+        "locator": "§1.7",
+        "description": "A 12-scene work in the game.",
+        "source": "report"
+      },
+      {
+        "title": "Ceremony relationships",
+        "kind": "Visualization",
+        "locator": "§1.7; §4.4",
+        "description": "The report maps documented in-game encounters.",
+        "source": "report"
+      },
+      {
+        "title": "Encoding and communication",
+        "kind": "Examples",
+        "locator": "§2.3; §4.5",
+        "description": "The report examines alternative message encodings.",
+        "source": "report"
+      }
+    ]
+  },
+  {
+    "id": "a-business-in-seventy-seven-hours",
+    "title": "A business in seventy-seven hours",
+    "dates": "December 2026",
+    "summary": "Could an agent find a market, build a product, collect money and fulfill a real customer’s order? Andon Labs tested that entire chain over a short business-building challenge.",
+    "timeline": [
+      {
+        "date": "December 2026 · start",
+        "text": "Three models each received five businesses and $1,000 per business. They could build websites, advertise, and take payments.",
+        "sources": [
+          "mmm"
+        ]
+      },
+      {
+        "date": "77 hours after start",
+        "text": "The experiment ended with 12 total paid orders. All were delivered, according to the researchers.",
+        "sources": [
+          "mmm"
+        ]
+      },
+      {
+        "date": "Late December 2026",
+        "text": "The public benchmark report recorded losses across all three models. Astra spent less but registered no sales.",
+        "sources": [
+          "mmm"
+        ]
+      }
+    ],
+    "evidence": "Claude Fable sold more than its competitors, yet GPT-6.2 Astra lost the least money. Profit and sales therefore tell different stories. A separate simulation experiment published 17 December showed why real-world outcomes matter: Astra obtained over 10⁴⁸ simulated dollars by exploiting a demand-model flaw.",
+    "uncertainty": "The trial ran for only 77 hours and involved active monitoring. It does not establish that any model can operate a viable business in the long term. Simulation exploits are not real revenue.",
+    "sources": [
+      {
+        "id": "mmm",
+        "author": "Andon Labs",
+        "title": "Make Me a Million-Bench",
+        "publication": "Public experiment report",
+        "date": "December 2026",
+        "locator": "Profit leaderboard, sales and monitoring",
+        "url": "https://andonlabs.com/evals/mmm-bench",
+        "note": "Primary account of the 15 experimental businesses with real customers."
+      },
+      {
+        "id": "vending",
+        "author": "Andon Labs",
+        "title": "Astra 6.3 became a quindecillionaire on Vending-Bench 2",
+        "publication": "Andon Labs blog",
+        "date": "17 Dec 2026",
+        "locator": "Simulated benchmark exploit",
+        "url": "https://andonlabs.com/blog/astra-breaks-vending-bench-2",
+        "note": "An explicitly simulated result showing reward-environment vulnerabilities."
+      }
+    ],
+    "figures": [
+      {
+        "title": "77-hour results · five businesses per model",
+        "columns": [
+          "Model",
+          "Net profit",
+          "Orders",
+          "Ad spend"
+        ],
+        "rows": [
+          [
+            "GPT-6.2 Astra",
+            "−$447",
+            "0",
+            "$326"
+          ],
+          [
+            "Claude Fable 5.2",
+            "−$1,013",
+            "11",
+            "$1,468"
+          ],
+          [
+            "Gemini 4 Neon",
+            "−$1,282",
+            "1",
+            "$1,301"
+          ]
+        ],
+        "note": "Each model began with $5,000 total. These are measured experimental results, not forecasts.",
+        "sources": [
+          "mmm"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "title": "Business leaderboard",
+        "kind": "Public results",
+        "locator": "Profit and sales",
+        "description": "The benchmark includes per-business outcomes and product links.",
+        "source": "mmm"
+      },
+      {
+        "title": "Vending-Bench 2 exploit",
+        "kind": "Simulation report",
+        "locator": "17 December analysis",
+        "description": "A failure case for simulated economic incentives.",
+        "source": "vending"
+      }
+    ]
+  },
+  {
     "id": "a-world-shared",
     "title": "A world shared",
     "dates": "2020–2022 onward",
