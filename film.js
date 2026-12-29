@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0')
-const nav=$('nav'),dialog=$('dialog'),player=$('audio')
-let current=0,enabled=false,track=null,filter='All',saved=''
+const nav=$('nav'),dialog=$('dialog')
+let current=0,filter='All',saved=''
 try{saved=localStorage.mindPlace}catch{}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const colours=['','#181208','#071522','#131310','#250904','#021914','#15252b','#231206']
@@ -24,33 +24,38 @@ $('#home').onclick=()=>go(0)
 $('#begin').onclick=()=>go(1,true)
 const last=sections.findIndex(s=>s.id===saved)
 if(last>0){$('#again').hidden=false;$('#again').onclick=()=>go(last)}
-const prefs=$('#prefs'),music=$('#music'),volume=$('#volume')
+const prefs=$('#prefs'),music=$('#music'),volume=$('#volume'),musicChoice=$('#music-choice'),musicStatus=$('#music-status')
 $('#settings').onclick=()=>prefs.showModal()
 let reading=null
-const themes=[0,0,1,2,2,1,2,0]
-let timer
-function cue(){
-const chapter=reading===null?ch(current):entries[reading].chapter
-const target=themes[chapter]
-clearInterval(timer)
-if(!enabled||!music.checked){player.pause();return}
-function start(){
- if(track!==target){track=target;player.src='theme'+target+'.mp3'}
- player.volume=volume.value/155
- player.play().catch(()=>{enabled=false})
+soundtrack.forEach(t=>{const option=document.createElement('option');option.value=t.id;option.textContent=t.title;musicChoice.append(option)})
+try{
+ if(localStorage.mindMusic==='off')music.checked=false;
+ const previousVolume=localStorage.mindVolume;
+ if(previousVolume!==null)volume.value=previousVolume;
+ const choice=localStorage.mindMusicChoice;
+ if(choice==='adaptive'||soundtrack.some(t=>t.id===choice))musicChoice.value=choice;
+}catch{}
+const director=new AmbientDirector(status=>{musicStatus.textContent=status})
+director.setVolume(volume.value/155)
+function cue(immediate=false){
+ if(!music.checked){director.stop();return}
+ if(!director.unlocked)return
+ const entry=reading===null?entries[current-1]:entries[reading]
+ const chapter=entry?.chapter||0
+ const target=musicChoice.value==='adaptive'?chooseSoundtrack(entry,chapter):musicChoice.value
+ director.request(target,immediate)
 }
-if(track===target||player.paused)return start()
-let step=0
-const initial=player.volume
-timer=setInterval(()=>{
- player.volume=initial*Math.max(0,1-++step/14)
- if(step>=14){clearInterval(timer);start()}
-},40)
+function unlock(){
+ if(!music.checked)return
+ director.unlock();cue(true)
 }
-function unlock(){if(!enabled){enabled=true;cue()}}
 document.addEventListener('click',unlock)
 document.addEventListener('keydown',unlock)
-music.oninput=volume.oninput=()=>{enabled=true;cue()}
+function rememberMusic(){try{localStorage.mindMusic=music.checked?'on':'off';localStorage.mindVolume=volume.value;localStorage.mindMusicChoice=musicChoice.value}catch{}}
+music.oninput=()=>{rememberMusic();if(music.checked)unlock();else director.stop()}
+volume.oninput=()=>{rememberMusic();director.setVolume(volume.value/155)}
+musicChoice.onchange=()=>{rememberMusic();if(music.checked)unlock()}
+if(!music.checked)musicStatus.textContent='Paused';
 let prev=-1
 function update(){
 let i=sections.reduce((k,s,j)=>s.getBoundingClientRect().top<=innerHeight*.45?j:k,0)

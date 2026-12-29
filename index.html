@@ -9,6 +9,7 @@
 <dialog id="prefs" aria-label="Settings"><div class="bar"><h2>Settings</h2><button aria-label="Close settings" onclick="this.closest('dialog').close()">×</button></div>
 <label>Music<input id="music" type="checkbox" checked></label>
 <label>Volume<input id="volume" type="range" min="0" max="100" value="48"></label>
+<label for="music-choice" class="sound-select">Soundtrack<select id="music-choice"><option value="adaptive">Adaptive · follows the story</option></select></label>
+<div class="sound-now"><span>Now playing</span><output id="music-status" aria-live="polite">Starts after interaction</output></div>
 <button id="again" hidden>Resume journey ↗</button></dialog>
-<audio preload="metadata" loop></audio>
-<script src="evidence.js"></script><script src="records.js"></script><script src="film.js"></script></html>
+<script src="evidence.js"></script><script src="records.js"></script><script src="soundtrack.js"></script><script src="film.js"></script></html>

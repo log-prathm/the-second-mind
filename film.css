@@ -99,3 +99,10 @@ html,body{overflow-x:clip}.scene:last-child{padding-bottom:max(95px,10svh)}
  .evidence-figure th,.evidence-figure td{padding:9px 7px;min-width:68px}
  .evidence-figure th:first-child{min-width:115px}
 }
+
+/* Audio controls are tucked away in the existing settings dialog. */
+#prefs .sound-select{align-items:flex-start;flex-direction:column;gap:10px}
+#music-choice{width:100%;font:15px/1.4 Arial,sans-serif;color:#eee;background:#211b18;border:1px solid #ffffff40;border-radius:5px;padding:12px 8px;min-width:0}
+#music-choice:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#prefs .sound-now{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff25;padding:14px 0;color:#aaa;font:14px/1.4 Arial,sans-serif}
+#music-status{color:#efad81;text-align:right}
