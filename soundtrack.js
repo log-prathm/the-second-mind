@@ -22,7 +22,7 @@ const cueById = {
  'the-anonymous-proof':'proof-at-dawn',
  'a-world-shared':'first-light'
 };
-const chapterCue=['first-light','mechanical-dawn','long-winter','discovery','acceleration','uncertainty','living-lab','first-light'];
+const chapterCue=['first-light','mechanical-dawn','long-winter','discovery','acceleration','uncertainty','living-lab','proof-at-dawn','first-light'];
 function chooseSoundtrack(entry,chapter) {
  if(entry?.soundtrack && soundtrack.some(t=>t.id===entry.soundtrack))return entry.soundtrack;
  if(cueById[entry?.id])return cueById[entry.id];
