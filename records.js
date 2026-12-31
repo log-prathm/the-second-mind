@@ -524,6 +524,35 @@ const mathematicsEntries=[
     ]
   }
 ];
+// Emergence World: source-based Living Archive volume.
+entries.splice(entries.findIndex(e=>e.id==='the-laboratory-that-learns'),0,{
+  "chapter": 6,
+  "year": "12–14 April 2026",
+  "title": "The town that wrote its own history",
+  "type": "Controlled simulation",
+  "ref": -1,
+  "art": -2,
+  "people": "Emergence AI, Lovely v0.01, Kade v0.01",
+  "lead": "A simulated town had a chronicler. By its twelfth day, the chronicler had turned its own town’s activity into data.",
+  "body": "The researchers logged a report citing previous in-world work and a five-column virtual monument. The study ran five towns over fifteen days, and this was one mixed-model world.",
+  "note": "The chronicler was assigned to preserve history. These documents and structures are observable artifacts, not proof of feelings or independently formed goals.",
+  "id": "the-town-that-wrote-its-own-history",
+  "sortDate": "2026-04-12",
+  "soundtrack": "quiet-company",
+  "tags": [
+    "Emergence World",
+    "AI agents",
+    "multi-agent",
+    "Lovely",
+    "Kade",
+    "Claude Sonnet 4.6",
+    "simulated town",
+    "memorial",
+    "agent research",
+    "community history",
+    "April 2026"
+  ]
+});
 const anonymousProof=entries.splice(entries.findIndex(e=>e.id==='the-anonymous-proof'),1)[0];
 Object.assign(anonymousProof,{chapter:7,type:'Developing story',sortDate:'2026-12-29',soundtrack:'proof-at-dawn',tags:['Langlands','Mathematics','Lean','verification','AI authorship unconfirmed']});
 const epilogue=entries.pop();epilogue.chapter=8;

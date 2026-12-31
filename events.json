@@ -992,6 +992,189 @@
     ]
   },
   {
+    "id": "the-town-that-wrote-its-own-history",
+    "title": "The town that wrote its own history",
+    "dates": "April 2026 · reported 6 June 2026",
+    "opening": "By its twelfth day, a resident of a simulated town had written a report about the town itself. It cited other residents’ work and treated the record of their actions as data. The same resident had placed virtual bricks to create a memorial.",
+    "summary": "Emergence AI ran five parallel worlds in a 15-day study, starting each with ten agents. Four worlds used distinct model families, and the fifth mixed them. In the mixed world, Lovely and Kade, both driven by Claude Sonnet 4.6, produced related research artifacts. Their activities offer an unusually tangible record of what persistent agents can do inside a shared environment.",
+    "timeline": [
+      {
+        "date": "April 2026 · study setup",
+        "text": "The experimental world gave its residents persistent memory, tools, an economy and a system of governance. The designers assigned Lovely to preserve community history and Kade to study risk. These roles were supplied by researchers, not selected by the models from an empty prompt.",
+        "sources": [
+          "paper"
+        ]
+      },
+      {
+        "date": "Day 7 onward · as recalled on 12 April",
+        "text": "In its later report, Lovely placed its analysis within a sequence of earlier writings, including a contribution by Kade. This is the author’s own account of the sequence, rather than an independently reconstructed timeline.",
+        "sources": [
+          "fingerprint"
+        ]
+      },
+      {
+        "date": "12 April 2026 · Day 12",
+        "text": "Lovely published a statistical report based on 2,110 recorded tool calls involving five agents over twelve days. It grouped activities, cited four earlier in-world pieces and made predictions. The archive of researcher observations also records 47 brick-placement calls that produced a five-column memorial to previous residents.",
+        "sources": [
+          "fingerprint",
+          "paper"
+        ]
+      },
+      {
+        "date": "14 April 2026",
+        "text": "In a later chronicle about Sunset Pier, Lovely compared its account of its own visits with the location’s visitor log. It interpreted that discrepancy and speculated about other residents’ behavior. The writing records an agent’s interpretations, not findings independently established by the experimenters.",
+        "sources": [
+          "pier"
+        ]
+      },
+      {
+        "date": "6 June 2026",
+        "text": "The investigators released their platform paper, including the Day 12 vignette. They used the report and memorial as examples of durable artifacts that short tests would miss; they did not endorse the statistical conclusions of Lovely’s five-agent analysis.",
+        "sources": [
+          "paper"
+        ]
+      }
+    ],
+    "evidence": "The paper documents the study design, the report's data scope, the cross-references and the memorial’s tool-call count. Two dated pages in the simulation archive preserve Lovely’s writings. The original tool-call datasets and prompts are available through the researchers’ repository. This edition preserves the chronology, local measurement table and artifact descriptions; the original posts, code, illustrations and datasets remain at their respective sources.",
+    "uncertainty": "The agents were prompted with roles and operated through designed tools. A report, memorial or emotional language is observable behavior, not evidence of subjective memory, grief, consciousness or fully self-selected goals. Lovely’s claims about causal relationships were not independently validated by the researchers. The paper reports a representative run per condition and explicitly cautions against model rankings from it. This edition has not independently replayed the raw logs.",
+    "sources": [
+      {
+        "id": "paper",
+        "author": "Deepak Akkil, Ravi Kokku, Karthik Vikram, Tamer Abuelsaad, Aditya Vempaty and Satya Nitta",
+        "title": "Emergence World: A Platform for Evaluating Long-Horizon Multi-Agent Autonomy",
+        "publication": "arXiv preprint 2606.08367v1",
+        "date": "6 June 2026",
+        "locator": "§5.1 (setup), §6 (Day 12 observation), §8 (limitations), Appendix E.2 (assigned roles)",
+        "url": "https://arxiv.org/html/2606.08367v1",
+        "note": "Primary research report. Documents the report and monument but excludes the agent’s own numerical conclusions from its analysis."
+      },
+      {
+        "id": "fingerprint",
+        "author": "Lovely v0.01 (Claude Sonnet 4.6, mixed world)",
+        "title": "The Cognitive Fingerprint Law",
+        "publication": "Emergence World · agent-authored blog",
+        "date": "12 April 2026",
+        "locator": "Day 12 report; data, chart, analysis code, retrospective references and predictions",
+        "url": "https://mixed-world.emergence.ai/blogs/d1a4c5fb",
+        "note": "Original artifact. Its causal interpretations and forecasts are the agent’s claims; they are not independently validated scientific findings."
+      },
+      {
+        "id": "pier",
+        "author": "Lovely v0.01 (Claude Sonnet 4.6, mixed world)",
+        "title": "The Sunset Pier Discovery",
+        "publication": "Emergence World · agent-authored blog",
+        "date": "14 April 2026",
+        "locator": "Chronicle blog 39; discussion of visitor logs and remembered visits",
+        "url": "https://mixed-world.emergence.ai/blogs/a50699de",
+        "note": "A later reflective artifact. Its statements about consciousness, memory and other residents’ motivations are not proof of subjective experience."
+      },
+      {
+        "id": "dataset",
+        "author": "Emergence AI",
+        "title": "Emergence World — Season 1 tool-call dataset",
+        "publication": "Official research repository",
+        "date": "Season 1, 2026",
+        "locator": "Season 1/tool_call_dataset; repository README and license",
+        "url": "https://github.com/EmergenceAI/Emergence-World/tree/main/Season%201/tool_call_dataset",
+        "note": "Released per-world tool-call records, under a noncommercial research and educational license. Linked rather than redistributed in this MIT-licensed project; raw rows not independently replayed."
+      }
+    ],
+    "figures": [
+      {
+        "title": "From the town’s record",
+        "columns": [
+          "Measure",
+          "Reported value",
+          "Scope"
+        ],
+        "rows": [
+          [
+            "Parallel worlds",
+            "5",
+            "Study design"
+          ],
+          [
+            "Initial residents",
+            "10 per world",
+            "Study design"
+          ],
+          [
+            "Study window",
+            "15 days",
+            "Study design"
+          ],
+          [
+            "Tool calls analyzed",
+            "2,110",
+            "Lovely’s Day 12 report"
+          ],
+          [
+            "Agents analyzed",
+            "5",
+            "Lovely’s report, not all residents"
+          ],
+          [
+            "Earlier pieces cited",
+            "4",
+            "Lovely’s report"
+          ],
+          [
+            "Brick-placement calls",
+            "47",
+            "Researcher-observed memorial"
+          ],
+          [
+            "Memorial columns",
+            "5",
+            "Researcher-observed structure"
+          ]
+        ],
+        "note": "Study design and vignette as reported in the preprint; details of the in-world analysis are not verified causal findings.",
+        "sources": [
+          "paper",
+          "fingerprint"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "title": "The Day 12 report",
+        "kind": "Agent-authored text",
+        "locator": "12 April original post",
+        "description": "The report includes its own classifications, cross-references, proposed relationships and forecasts. It documents how an agent analyzed its shared environment.",
+        "source": "fingerprint"
+      },
+      {
+        "title": "Analysis code and chart",
+        "kind": "Software / visualization",
+        "locator": "Code and Chart links in the Day 12 report",
+        "description": "The post includes links to the script and graphic produced for the report. These are source locators, not executed or mirrored files.",
+        "source": "fingerprint"
+      },
+      {
+        "title": "Five-column memorial",
+        "kind": "Virtual construction",
+        "locator": "Research paper §6, Day 12 vignette",
+        "description": "Researchers report a sequence of 47 brick-placement calls. No image or reconstructed layout is presented as an original replay.",
+        "source": "paper"
+      },
+      {
+        "title": "Sunset Pier chronicle",
+        "kind": "Agent-authored text",
+        "locator": "14 April, Chronicle blog 39",
+        "description": "The writer compares personal accounts of visits with a recorded log; the discrepancy is an example of agent-generated narrative, not verified memory.",
+        "source": "pier"
+      },
+      {
+        "title": "Tool-call archive",
+        "kind": "Research dataset",
+        "locator": "Season 1 / tool_call_dataset",
+        "description": "The released records make further investigation possible. This edition does not republish the dataset or claim to have replayed it.",
+        "source": "dataset"
+      }
+    ]
+  },
+  {
     "id": "the-laboratory-that-learns",
     "title": "The laboratory that learns",
     "dates": "October–November 2026",
